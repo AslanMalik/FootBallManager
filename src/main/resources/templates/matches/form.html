@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Match Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container" style="max-width: 600px;">
+    <h2 class="mb-4" th:text="${isNew} ? 'New Match' : 'Edit Match'"></h2>
+
+    <div class="card p-4">
+        <form th:action="${isNew} ? @{/matches/new} : @{/matches/{id}/edit(id=${match.id})}"
+              th:object="${match}" method="post">
+
+            <div class="mb-3">
+                <label for="homeClubId" class="form-label">Home Club</label>
+                <select id="homeClubId" th:field="*{homeClubId}" class="form-select" required>
+                    <option value="">— Select —</option>
+                    <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="awayClubId" class="form-label">Away Club</label>
+                <select id="awayClubId" th:field="*{awayClubId}" class="form-select" required>
+                    <option value="">— Select —</option>
+                    <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}"></option>
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label for="homeScore" class="form-label">Home Score</label>
+                    <input type="number" id="homeScore" th:field="*{homeScore}"
+                           class="form-control" min="0" required/>
+                </div>
+                <div class="col-6">
+                    <label for="awayScore" class="form-label">Away Score</label>
+                    <input type="number" id="awayScore" th:field="*{awayScore}"
+                           class="form-control" min="0" required/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="matchDate" class="form-label">Match Date</label>
+                <input type="date" id="matchDate" th:field="*{matchDate}" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label for="stadium" class="form-label">Stadium</label>
+                <input type="text" id="stadium" th:field="*{stadium}" class="form-control"/>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">
+                    <i class="bi bi-save me-1"></i>Save
+                </button>
+                <a th:href="@{/matches}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

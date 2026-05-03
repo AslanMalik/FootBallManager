@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Club Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container" style="max-width: 600px;">
+    <h2 class="mb-4" th:text="${isNew} ? 'New Club' : 'Edit Club'"></h2>
+
+    <div class="card p-4">
+        <form th:action="${isNew} ? @{/clubs/new} : @{/clubs/{id}/edit(id=${club.id})}"
+              th:object="${club}" method="post">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                <input type="text" id="name" th:field="*{name}"
+                       class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" required/>
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="mb-3">
+                <label for="city" class="form-label">City</label>
+                <input type="text" id="city" th:field="*{city}" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" id="country" th:field="*{country}" class="form-control"/>
+            </div>
+            <div class="mb-3">
+                <label for="foundedYear" class="form-label">Founded Year</label>
+                <input type="number" id="foundedYear" th:field="*{foundedYear}"
+                       class="form-control" min="1800" max="2100"/>
+            </div>
+            <div class="mb-3">
+                <label for="logoUrl" class="form-label">Logo URL</label>
+                <input type="url" id="logoUrl" th:field="*{logoUrl}" class="form-control"/>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">
+                    <i class="bi bi-save me-1"></i>Save
+                </button>
+                <a th:href="@{/clubs}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

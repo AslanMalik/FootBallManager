@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('New Transfer')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container" style="max-width: 600px;">
+    <h2 class="mb-4"><i class="bi bi-arrow-left-right me-2"></i>New Transfer</h2>
+
+    <div class="card p-4">
+        <form th:action="@{/transfers/new}" th:object="${transfer}" method="post">
+
+            <div class="mb-3">
+                <label for="playerId" class="form-label">Player <span class="text-danger">*</span></label>
+                <select id="playerId" th:field="*{playerId}" class="form-select" required>
+                    <option value="">— Select Player —</option>
+                    <option th:each="player : ${players}"
+                            th:value="${player.id}"
+                            th:text="${player.firstName + ' ' + player.lastName + (player.clubName != null ? ' (' + player.clubName + ')' : '')}">
+                    </option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="fromClubId" class="form-label">From Club</label>
+                <select id="fromClubId" th:field="*{fromClubId}" class="form-select">
+                    <option value="">— None / Free Agent —</option>
+                    <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="toClubId" class="form-label">To Club <span class="text-danger">*</span></label>
+                <select id="toClubId" th:field="*{toClubId}" class="form-select" required>
+                    <option value="">— Select Club —</option>
+                    <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}"></option>
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label for="fee" class="form-label">Fee (€)</label>
+                    <input type="number" id="fee" th:field="*{fee}"
+                           class="form-control" min="0" step="100000"/>
+                </div>
+                <div class="col-6">
+                    <label for="transferDate" class="form-label">Transfer Date</label>
+                    <input type="date" id="transferDate" th:field="*{transferDate}" class="form-control"/>
+                </div>
+            </div>
+
+            <div class="alert alert-info small">
+                <i class="bi bi-info-circle me-1"></i>
+                The player's current club will be automatically updated to the destination club.
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark">
+                    <i class="bi bi-save me-1"></i>Record Transfer
+                </button>
+                <a th:href="@{/transfers}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

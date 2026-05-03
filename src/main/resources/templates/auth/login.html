@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 bg-dark">
+
+<div class="card p-4" style="width: 380px;">
+    <div class="text-center mb-4">
+        <i class="bi bi-trophy-fill text-warning" style="font-size: 2.5rem;"></i>
+        <h4 class="mt-2 fw-bold">Football Manager</h4>
+    </div>
+
+    <div th:if="${param.error}" class="alert alert-danger">
+        Invalid username or password.
+    </div>
+    <div th:if="${param.logout}" class="alert alert-info">
+        You have been logged out.
+    </div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" name="username" class="form-control"
+                   placeholder="admin / user" required autofocus/>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control"
+                   placeholder="Password" required/>
+        </div>
+        <button type="submit" class="btn btn-dark w-100">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+        </button>
+    </form>
+
+    <hr/>
+    <p class="text-center mb-0 small">
+        No account? <a th:href="@{/register}">Register</a>
+    </p>
+    <p class="text-center small text-muted mt-2">
+        Default: <strong>admin / admin123</strong> &nbsp;|&nbsp; <strong>user / user123</strong>
+    </p>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

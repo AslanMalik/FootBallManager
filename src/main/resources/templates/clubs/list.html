@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Clubs')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-shield-fill text-dark me-2"></i>Clubs</h2>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/clubs/new}"
+           class="btn btn-dark">
+            <i class="bi bi-plus-lg me-1"></i>New Club
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Founded</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(clubs)}">
+                    <td colspan="6" class="text-center text-muted py-4">No clubs found.</td>
+                </tr>
+                <tr th:each="club : ${clubs}">
+                    <td th:text="${club.id}"></td>
+                    <td>
+                        <a th:href="@{/clubs/{id}(id=${club.id})}" th:text="${club.name}"
+                           class="text-decoration-none fw-semibold"></a>
+                    </td>
+                    <td th:text="${club.city}"></td>
+                    <td th:text="${club.country}"></td>
+                    <td th:text="${club.foundedYear}"></td>
+                    <td>
+                        <a th:href="@{/clubs/{id}(id=${club.id})}" class="btn btn-sm btn-outline-secondary me-1">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a sec:authorize="hasRole('ADMIN')"
+                           th:href="@{/clubs/{id}/edit(id=${club.id})}"
+                           class="btn btn-sm btn-outline-primary me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form sec:authorize="hasRole('ADMIN')"
+                              th:action="@{/clubs/{id}/delete(id=${club.id})}" method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Delete this club?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
